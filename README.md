@@ -171,7 +171,7 @@ Use somente a chave pública `anon`/publishable no front-end; nunca coloque a ch
 O código espera estas tabelas:
 
 - `user_profiles`: `id`, `name`, `email`, `total_xp`
-- `lesson_scores`: `user_id`, `lesson_id`, `correct_answers`, `wrong_answers`, `xp_earned`
+- `lesson_scores`: `id`, `user_id`, `lesson_id`, `correct_answers`, `wrong_answers`, `xp_earned`, `completed_at`
 
 Este repositório não inclui migrações SQL. Configure as tabelas e políticas de acesso no Supabase antes de usar o app.
 

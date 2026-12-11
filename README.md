@@ -140,12 +140,15 @@ devlingo/
 
 ---
 
+> A demo pública abre na tela de login e não fornece uma conta de demonstração.
+
 ## ▶️ Como rodar o projeto localmente
 
-### 1️⃣ Clone o repositório
+### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/SEU-USUARIO/devlingo.git
+git clone https://github.com/Ylgner-Witoszynski/Devlingo.git
+cd Devlingo
 ```
 
 ### 2️⃣ Instale as dependências
@@ -154,22 +157,25 @@ git clone https://github.com/SEU-USUARIO/devlingo.git
 npm install
 ```
 
-### 3️⃣ Configure o Supabase
+### 3. Configure o Supabase
 
-Crie um arquivo:
+Copie `.env.example` para `.env.local` e preencha os valores do seu projeto Supabase:
 
-```
-.env
-```
-
-E adicione suas keys:
-
-```
-VITE_SUPABASE_URL=...
-VITE_SUPABASE_ANON_KEY=...
+```env
+VITE_SUPABASE_URL=https://seu-projeto.supabase.co
+VITE_SUPABASE_ANON_KEY=sua-chave-anon-publica
 ```
 
-### 4️⃣ Execute o projeto
+Use somente a chave pública `anon`/publishable no front-end; nunca coloque a chave `service_role` neste projeto.
+
+O código espera estas tabelas:
+
+- `user_profiles`: `id`, `name`, `email`, `total_xp`
+- `lesson_scores`: `user_id`, `lesson_id`, `correct_answers`, `wrong_answers`, `xp_earned`
+
+Este repositório não inclui migrações SQL. Configure as tabelas e políticas de acesso no Supabase antes de usar o app.
+
+### 4. Execute o projeto
 
 ```bash
 npm run dev
@@ -179,6 +185,13 @@ Acesse:
 
 ```
 http://localhost:5173
+```
+
+Para verificar o código localmente, os scripts disponíveis são:
+
+```bash
+npm run lint
+npm run build
 ```
 
 ---

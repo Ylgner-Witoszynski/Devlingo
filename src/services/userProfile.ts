@@ -20,8 +20,8 @@ export async function createOrUpdateUserProfile(
             .eq('id', userId)
             .single();
 
-        if (existing && !fetchError) { 
-          return { error: null }; 
+        if (existing && !fetchError) {
+          return { error: null };
         }
 
         const { error: insertError } = await supabase

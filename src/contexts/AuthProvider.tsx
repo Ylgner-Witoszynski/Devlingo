@@ -14,7 +14,6 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
   useEffect(() => {
 
-    console.log("AuthProvider mounted, setting up auth state change listener");
 
 
     // Configura um listener para mudanças de autenticação do Supabase.
@@ -24,7 +23,6 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
 
-      console.log("Auth event:", event, "Session:", session);
 
       // Atualiza o usuário com session?.user ou null em todos os eventos relevantes
       setUser(session?.user ?? null);
@@ -53,12 +51,10 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     password: string
   ): Promise<{ error: Error | null }> => {
 
-    console.log("fazendo login");
 
 
     const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
 
-    console.log("data", data);
 
 
     if (error) {

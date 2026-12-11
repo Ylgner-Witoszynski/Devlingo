@@ -23,7 +23,6 @@ export async function insertLessonScore(
   params: SaveLessonScoreParams
 ): Promise<SaveLessonScoreResult> {
   try {
-    console.log("[insertLessonScore] início", params);
 
     const { data, error } = await supabase
       .from("lesson_scores")
@@ -43,7 +42,6 @@ export async function insertLessonScore(
     }
 
     const id = data?.id as string;
-    console.log("[insertLessonScore] sucesso", { id });
 
     return { data: { scoreId: id }, error: null };
   } catch (err) {
@@ -77,7 +75,6 @@ export async function updateLessonScore(
     }
 
     const id = data?.id as string;
-    console.log("[updateLessonScore] sucesso", { id });
 
     return { data: { scoreId: id }, error: null };
   } catch (err) {
@@ -129,7 +126,6 @@ export async function saveLessonsScore(
       return { data: null, error: profileError as Error };
     }
 
-    console.log("salvando novo xp");
 
     const newTotalXP =
       (profile?.total_xp || 0) + (params.xpEarned - previousXP);
@@ -149,7 +145,6 @@ export async function saveLessonsScore(
       return { data: null, error: updateProfileError as Error };
     }
 
-    console.log("pontuação foi salva com sucesso");
     return {
       data: result.data,
       scoreId: result.data.scoreId,

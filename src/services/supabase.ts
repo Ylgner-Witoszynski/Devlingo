@@ -9,16 +9,11 @@ const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
 if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-  // Log não bloqueante para ajudar no debug sem quebrar o build
-  // Evite lançar erro aqui para não travar ambientes de preview/dev
-  console.warn(
-    "Supabase: variáveis VITE_SUPABASE_URL ou VITE_SUPABASE_ANON_KEY não configuradas no .env"
+  throw new Error(
+    "Supabase não configurado. Defina VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY no arquivo .env.local."
   );
 }
 
-export const supabase = createClient(
-  SUPABASE_URL ?? "",
-  SUPABASE_ANON_KEY ?? ""
-);
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 export default supabase;

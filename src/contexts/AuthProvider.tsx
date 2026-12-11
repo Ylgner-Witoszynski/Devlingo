@@ -14,15 +14,12 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
   useEffect(() => {
 
-
-
     // Configura um listener para mudanças de autenticação do Supabase.
     // Não chamamos getSession separadamente; confiamos no onAuthStateChange,
     // que dispara imediatamente com o evento "INITIAL_SESSION" contendo a sessão atual.
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
-
 
       // Atualiza o usuário com session?.user ou null em todos os eventos relevantes
       setUser(session?.user ?? null);
@@ -51,11 +48,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     password: string
   ): Promise<{ error: Error | null }> => {
 
-
-
     const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
-
-
 
     if (error) {
       console.error("Erro ao fazer login:", error);
